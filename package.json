@@ -1,0 +1,58 @@
+{
+  "name": "yuque-mcp-server",
+  "version": "1.0.0",
+  "description": "Yuque MCP Server - 语雀MCP服务器，提供与语雀API集成的工具",
+  "main": "dist/server.js",
+  "type": "module",
+  "bin": {
+    "yuque-mcp-server": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mcp",
+    "yuque",
+    "语雀",
+    "api",
+    "model-context-protocol",
+    "claude",
+    "ai",
+    "documentation"
+  ],
+  "author": {
+    "name": "Yuque MCP Server Contributors",
+    "email": "noreply@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/yuque-mcp-server.git"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/yuque-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/yuque-mcp-server/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
