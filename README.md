@@ -1,55 +1,127 @@
 # Yuque MCP Server
 
-语雀MCP服务器，提供与语雀API集成的工具，支持文档管理、搜索和知识库操作。
+🎉 **语雀MCP服务器**
 
-## 功能特性
+A Model Context Protocol (MCP) server that provides seamless integration with Yuque (语雀), a popular Chinese documentation platform. Enables AI assistants to manage Yuque content through a standardized MCP interface.
 
-- 🔐 用户认证和信息获取
-- 📚 知识库管理
-- 📄 文档创建、读取、更新、删除
-- 🔍 文档搜索
-- 🏷️ 支持Markdown、Lake、HTML格式
+## ✨ Features
 
-## 安装
+### 📚 Knowledge Base Management
+- List and create knowledge repositories
+- Manage repository settings and visibility
 
+### 📄 Document Operations
+- Create, read, update, delete documents
+- Support for Markdown, Lake, and HTML formats
+- Advanced document search functionality
+
+### 🔍 Search & Discovery
+- Global and repository-specific search
+- Intelligent query handling
+
+## 📦 Installation
+
+### Global Installation (Recommended)
 ```bash
+npm install -g yuque-mcp-server
+```
+
+### Local Installation
+```bash
+npm install yuque-mcp-server
+```
+
+### From Source
+```bash
+git clone https://github.com/tanis2010/yuque-mcp-server.git
+cd yuque-mcp-server
 npm install
 npm run build
+npm link
 ```
 
-## 配置
+## 🔧 Configuration
 
-1. 获取语雀API Token：
-   - 登录语雀
-   - 进入：账户设置 → 开发者设置 → API Token
-   - 创建新的Token并复制
+### 1. Get Your Yuque API Token
 
-2. 设置环境变量：
-   ```bash
-   export YUQUE_TOKEN="你的语雀API令牌"
-   ```
+1. 登录语雀 (Log in to Yuque)
+2. 进入：账户设置 → 开发者设置 → API Token
+   (Go to: Account Settings → Developer Settings → API Token)
+3. 创建新的Token并复制 (Create new Token and copy it)
 
-## 使用方法
-
-### 作为MCP服务器运行
+### 2. Set Environment Variable
 
 ```bash
-npm start
+export YUQUE_TOKEN="your_yuque_api_token_here"
 ```
 
-### 配置到Claude
+## 🤖 Claude Code Integration
 
-使用以下命令添加到Claude MCP配置：
+This MCP server is specifically designed to work with Claude Code. Here's the simplest way to set it up:
+
+### 🚀 Quick Setup (Recommended)
+
+Use the Claude Code CLI to automatically configure the MCP server:
 
 ```bash
-claude mcp add-json yuque '{
-  "command": "node",
-  "args": ["h:/github/3dwebtest/yuque-mcp-server/dist/index.js"],
-  "env": {
-    "YUQUE_TOKEN": "你的语雀API令牌"
+# Install the package globally first
+npm install -g yuque-mcp-server
+
+# Add to Claude Code with automatic configuration
+claude mcp add -s local yuque yuque-mcp-server --env YUQUE_TOKEN=your_yuque_api_token_here
+```
+
+That's it! The `claude mcp add` command will:
+- Automatically configure the MCP server in your Claude Code settings
+- Handle the environment variable securely
+- Set up the proper command structure
+
+### Manual Configuration (Alternative)
+
+If you prefer manual configuration, you can edit `~/.claude/settings.json` directly:
+
+```json
+{
+  "mcpServers": {
+    "yuque": {
+      "command": "yuque-mcp-server",
+      "env": {
+        "YUQUE_TOKEN": "your_yuque_api_token_here"
+      }
+    }
   }
-}'
+}
 ```
+
+### Local Development Setup
+
+For development from source:
+
+```json
+{
+  "mcpServers": {
+    "yuque": {
+      "command": "node",
+      "args": ["path/to/yuque-mcp-server/dist/server.js"],
+      "env": {
+        "YUQUE_TOKEN": "your_yuque_api_token_here"
+      }
+    }
+  }
+}
+```
+
+### Verify Installation
+
+After setup, restart Claude Code and you should see these Yuque tools available:
+- `yuque_get_user` - Get current user information
+- `yuque_get_repos` - List knowledge repositories
+- `yuque_get_docs` - List documents in a repository
+- `yuque_get_doc` - Get document details
+- `yuque_create_doc` - Create new document
+- `yuque_update_doc` - Update existing document
+- `yuque_delete_doc` - Delete document
+- `yuque_search_docs` - Search documents
 
 ## API工具
 

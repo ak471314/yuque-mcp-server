@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(node:*)",
+      "Read(//c/Users/admin/.claude/**)",
+      "Bash(where:*)",
+      "Bash(yuque-mcp-server:*)",
+      "Bash(yuque-mcp-server.cmd:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(timeout:*)",
+      "Bash(rm:*)",
+      "Bash(npm install:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
