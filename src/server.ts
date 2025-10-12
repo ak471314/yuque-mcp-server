@@ -88,8 +88,12 @@ async function createServer() {
                 type: 'number',
                 description: '文档ID',
               },
+              repoId: {
+                type: 'number',
+                description: '知识库ID',
+              },
             },
-            required: ['docId'],
+            required: ['docId', 'repoId'],
           },
         },
         {
@@ -129,6 +133,10 @@ async function createServer() {
                 type: 'number',
                 description: '文档ID',
               },
+              repoId: {
+                type: 'number',
+                description: '知识库ID',
+              },
               title: {
                 type: 'string',
                 description: '文档标题',
@@ -143,7 +151,7 @@ async function createServer() {
                 description: '文档格式',
               },
             },
-            required: ['docId'],
+            required: ['docId', 'repoId'],
           },
         },
         {
@@ -156,8 +164,12 @@ async function createServer() {
                 type: 'number',
                 description: '文档ID',
               },
+              repoId: {
+                type: 'number',
+                description: '知识库ID',
+              },
             },
-            required: ['docId'],
+            required: ['docId', 'repoId'],
           },
         },
         {
@@ -178,6 +190,28 @@ async function createServer() {
             required: ['query'],
           },
         },
+        {
+          name: 'yuque_create_repo',
+          description: '创建知识库',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              name: {
+                type: 'string',
+                description: '知识库名称',
+              },
+              description: {
+                type: 'string',
+                description: '知识库描述，可选',
+              },
+              isPublic: {
+                type: 'boolean',
+                description: '是否公开，默认false',
+              },
+            },
+            required: ['name'],
+          },
+        },
       ],
     };
   });
@@ -195,15 +229,17 @@ async function createServer() {
         case 'yuque_get_docs':
           return await handleGetDocs(args as { repoId: number; limit?: number; offset?: number });
         case 'yuque_get_doc':
-          return await handleGetDoc(args as { docId: number });
+          return await handleGetDoc(args as { docId: number; repoId: number });
         case 'yuque_create_doc':
           return await handleCreateDoc(args as { repoId: number; title: string; content: string; format?: 'markdown' | 'lake' | 'html' });
         case 'yuque_update_doc':
-          return await handleUpdateDoc(args as { docId: number; title?: string; content?: string; format?: 'markdown' | 'lake' | 'html' });
+          return await handleUpdateDoc(args as { docId: number; repoId: number; title?: string; content?: string; format?: 'markdown' | 'lake' | 'html' });
         case 'yuque_delete_doc':
-          return await handleDeleteDoc(args as { docId: number });
+          return await handleDeleteDoc(args as { docId: number; repoId: number });
         case 'yuque_search_docs':
           return await handleSearchDocs(args as { query: string; repoId?: number });
+        case 'yuque_create_repo':
+          return await handleCreateRepo(args as { name: string; description?: string; isPublic?: boolean });
         default:
           throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${name}`);
       }
@@ -255,8 +291,8 @@ async function createServer() {
     };
   }
 
-  async function handleGetDoc(args: { docId: number }) {
-    const doc = await yuqueClient.getDoc(args.docId);
+  async function handleGetDoc(args: { docId: number; repoId: number }) {
+    const doc = await yuqueClient.getDoc(args.docId, args.repoId);
     return {
       content: [
         {
@@ -279,8 +315,8 @@ async function createServer() {
     };
   }
 
-  async function handleUpdateDoc(args: { docId: number; title?: string; content?: string; format?: 'markdown' | 'lake' | 'html' }) {
-    const doc = await yuqueClient.updateDoc(args.docId, args.title, args.content, args.format);
+  async function handleUpdateDoc(args: { docId: number; repoId: number; title?: string; content?: string; format?: 'markdown' | 'lake' | 'html' }) {
+    const doc = await yuqueClient.updateDoc(args.docId, args.repoId, args.title, args.content, args.format);
     return {
       content: [
         {
@@ -291,8 +327,8 @@ async function createServer() {
     };
   }
 
-  async function handleDeleteDoc(args: { docId: number }) {
-    await yuqueClient.deleteDoc(args.docId);
+  async function handleDeleteDoc(args: { docId: number; repoId: number }) {
+    await yuqueClient.deleteDoc(args.docId, args.repoId);
     return {
       content: [
         {
@@ -310,6 +346,18 @@ async function createServer() {
         {
           type: 'text',
           text: JSON.stringify(docs, null, 2),
+        },
+      ],
+    };
+  }
+
+  async function handleCreateRepo(args: { name: string; description?: string; isPublic?: boolean }) {
+    const repo = await yuqueClient.createRepo(args.name, args.description, args.isPublic || false);
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(repo, null, 2),
         },
       ],
     };
