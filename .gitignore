@@ -41,3 +41,16 @@ coverage/
 # Temporary folders
 tmp/
 temp/
+
+# Sensitive configuration files (may contain tokens)
+claude-mcp-config.json
+yuque-mcp-*.json
+debug-*.js
+debug-*.cjs
+test-*.js
+test-*.cjs
+direct-mcp-test.cjs
+create-repo.js
+
+# Temporary build files
+*.tgz
